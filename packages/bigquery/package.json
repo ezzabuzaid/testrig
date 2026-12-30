@@ -44,8 +44,8 @@
     "@google-cloud/bigquery": "9.6.1",
     "@mswjs/interceptors": "0.45.16",
     "@testrig/msw": "^0.1.0",
-    "@zukhruf/fs": "0.8.893",
-    "@zukhruf/process": "0.8.893",
+    "@zukhruf/fs": "0.8.898",
+    "@zukhruf/process": "0.8.898",
     "msw": "3.0.13"
   }
 }

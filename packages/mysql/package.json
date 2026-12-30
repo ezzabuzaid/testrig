@@ -50,8 +50,8 @@
   },
   "dependencies": {
     "@testrig/containers": "^0.1.0",
-    "@zukhruf/async": "^0.8.893",
-    "@zukhruf/docker": "^0.8.893",
+    "@zukhruf/async": "^0.8.898",
+    "@zukhruf/docker": "^0.8.898",
     "p-memoize": "^9.0.0"
   },
   "peerDependencies": {
@@ -71,8 +71,8 @@
     "@testrig/eventually": "^0.1.0",
     "@testrig/not-installed": "^0.1.0",
     "@testrig/parameterized": "^0.1.0",
-    "@zukhruf/net": "0.8.893",
-    "@zukhruf/process": "0.8.893",
+    "@zukhruf/net": "0.8.898",
+    "@zukhruf/process": "0.8.898",
     "mariadb": "3.5.6",
     "mysql2": "3.27.0"
   }

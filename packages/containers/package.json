@@ -47,11 +47,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/async": "^0.8.893",
-    "@zukhruf/docker": "^0.8.897",
-    "@zukhruf/docker-lease": "^0.8.893",
-    "@zukhruf/docker-reaper": "^0.8.893",
-    "@zukhruf/ssh": "^0.8.893",
+    "@zukhruf/async": "^0.8.898",
+    "@zukhruf/docker": "^0.8.898",
+    "@zukhruf/docker-lease": "^0.8.898",
+    "@zukhruf/docker-reaper": "^0.8.898",
+    "@zukhruf/ssh": "^0.8.898",
     "p-memoize": "^9.0.0",
     "shlex": "^3.0.1"
   },
@@ -61,8 +61,8 @@
     "@testrig/json-object": "*",
     "@testrig/parameterized": "^0.1.0",
     "@types/pg": "8.23.1",
-    "@zukhruf/fs": "0.8.893",
-    "@zukhruf/process": "0.8.893",
+    "@zukhruf/fs": "0.8.898",
+    "@zukhruf/process": "0.8.898",
     "pg": "8.23.1"
   }
 }
