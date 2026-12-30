@@ -1,0 +1,30 @@
+{
+  "name": "@testrig/engine-fixtures",
+  "version": "0.1.0",
+  "description": "The helpers that the Docker tests of several packages of this repo share: the engine of the process, a proxy before it, an SSH server and a scope for the containers of one test.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "dependencies": {
+    "@zukhruf/async": "^0.8.888",
+    "@zukhruf/docker": "^0.8.888",
+    "@zukhruf/fs": "^0.8.888",
+    "@zukhruf/net": "^0.8.888",
+    "@zukhruf/process": "^0.8.888"
+  }
+}

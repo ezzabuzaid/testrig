@@ -1,0 +1,68 @@
+{
+  "name": "@testrig/containers",
+  "version": "0.1.0",
+  "description": "Docker containers for a test: start one, wait until it is ready, reach it on this machine or on another one, and have it go with its disposal, also after a SIGKILL. Servers can be shared between test processes.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/containers"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/containers#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "integration-tests",
+    "docker",
+    "containers",
+    "fixtures",
+    "disposable"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./databases": {
+      "@testrig/source": "./src/databases/index.ts",
+      "types": "./dist/databases/index.d.ts",
+      "import": "./dist/databases/index.js",
+      "default": "./dist/databases/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@zukhruf/async": "^0.8.888",
+    "@zukhruf/docker": "^0.8.888",
+    "@zukhruf/docker-lease": "^0.8.888",
+    "@zukhruf/docker-reaper": "^0.8.888",
+    "@zukhruf/ssh": "^0.8.888",
+    "p-memoize": "^9.0.0",
+    "shlex": "^3.0.1"
+  },
+  "devDependencies": {
+    "@testrig/engine-fixtures": "*",
+    "@testrig/eventually": "^0.1.0",
+    "@testrig/json-object": "*",
+    "@testrig/parameterized": "^0.1.0",
+    "@types/pg": "8.23.1",
+    "@zukhruf/fs": "0.8.888",
+    "@zukhruf/process": "0.8.888",
+    "pg": "8.23.1"
+  }
+}

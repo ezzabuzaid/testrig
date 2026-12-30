@@ -1,0 +1,7 @@
+{
+  "name": "promptfoo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/promptfoo/src",
+  "projectType": "library",
+  "tags": ["layer:island", "std:tool"]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@testrig/container-tests",
+  "version": "0.1.0",
+  "description": "The tests that need several packages of containers and databases at once, apart from those packages so that none of them depends on another for its tests.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "devDependencies": {
+    "@mswjs/interceptors": "0.45.16",
+    "@testrig/containers": "^0.1.0",
+    "@testrig/engine-fixtures": "*",
+    "@testrig/eventually": "^0.1.0",
+    "@testrig/json-object": "*",
+    "@testrig/msw": "^0.1.0",
+    "@testrig/mysql": "^0.1.0",
+    "@testrig/parameterized": "^0.1.0",
+    "@testrig/postgres": "^0.1.0",
+    "@testrig/sqlserver": "^0.1.0",
+    "@zukhruf/async": "^0.8.888",
+    "@zukhruf/docker": "^0.8.888",
+    "@zukhruf/fs": "^0.8.888",
+    "@zukhruf/process": "^0.8.888",
+    "@zukhruf/sql": "^0.8.888",
+    "mariadb": "3.5.6",
+    "mssql": "12.8.9",
+    "msw": "3.0.13",
+    "mysql2": "3.24.6",
+    "pg": "8.23.1",
+    "shlex": "3.0.1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "not-installed",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/not-installed/src",
+  "projectType": "library",
+  "tags": ["layer:island", "std:tool"]
+}

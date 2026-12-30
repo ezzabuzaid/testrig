@@ -1,0 +1,49 @@
+{
+  "name": "@testrig/not-installed",
+  "version": "0.1.0",
+  "description": "Makes npm packages look not installed in a child process of a test: a preload for the --import flag of Node, for code that works without an optional peer.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/not-installed"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/not-installed#readme",
+  "keywords": [
+    "testing",
+    "optional-dependency",
+    "peer-dependency",
+    "preload",
+    "import",
+    "loader"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@testrig/json-object": "*",
+    "@zukhruf/process": "0.8.888",
+    "msw": "3.0.13",
+    "pg": "8.23.1",
+    "pg-pool": "3.13.0"
+  }
+}

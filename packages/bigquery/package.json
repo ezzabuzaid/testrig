@@ -1,0 +1,51 @@
+{
+  "name": "@testrig/bigquery",
+  "version": "0.1.0",
+  "description": "A throwaway BigQuery dataset for a test, in the cloud project that you name, deleted with its tables at its disposal.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/bigquery"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/bigquery#readme",
+  "keywords": [
+    "testing",
+    "bigquery",
+    "database",
+    "fixture"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@google-cloud/bigquery": "^9.6.1"
+  },
+  "devDependencies": {
+    "@google-cloud/bigquery": "9.6.1",
+    "@mswjs/interceptors": "0.45.16",
+    "@testrig/msw": "^0.1.0",
+    "@zukhruf/fs": "0.8.888",
+    "@zukhruf/process": "0.8.888",
+    "msw": "3.0.13"
+  }
+}

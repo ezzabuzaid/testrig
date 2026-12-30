@@ -1,0 +1,50 @@
+{
+  "name": "@testrig/clock",
+  "version": "0.1.0",
+  "description": "A clock that a test moves by hand: timers fire when the test steps it, the attached work settles before each move, and a wait that nothing can end fails with what it waits for.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/clock"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/clock#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "clock",
+    "fake-timers",
+    "timers",
+    "virtual-time"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@zukhruf/async": "^0.8.888"
+  },
+  "devDependencies": {
+    "@testrig/parameterized": "^0.1.0",
+    "@zukhruf/fs": "0.8.888",
+    "@zukhruf/process": "0.8.888"
+  }
+}

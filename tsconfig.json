@@ -14,6 +14,60 @@
     },
     {
       "path": "./packages/eventually"
+    },
+    {
+      "path": "./packages/clock"
+    },
+    {
+      "path": "./packages/streams"
+    },
+    {
+      "path": "./packages/not-installed"
+    },
+    {
+      "path": "./packages/typescript"
+    },
+    {
+      "path": "./packages/promptfoo"
+    },
+    {
+      "path": "./packages/sqlite"
+    },
+    {
+      "path": "./packages/duckdb"
+    },
+    {
+      "path": "./packages/bigquery"
+    },
+    {
+      "path": "./packages/msw"
+    },
+    {
+      "path": "./packages/engine-fixtures"
+    },
+    {
+      "path": "./packages/containers"
+    },
+    {
+      "path": "./packages/json-object"
+    },
+    {
+      "path": "./packages/postgres"
+    },
+    {
+      "path": "./packages/sqlserver"
+    },
+    {
+      "path": "./packages/mysql"
+    },
+    {
+      "path": "./packages/clickhouse"
+    },
+    {
+      "path": "./packages/oidc"
+    },
+    {
+      "path": "./packages/container-tests"
     }
   ]
 }

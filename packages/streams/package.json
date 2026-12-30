@@ -1,0 +1,41 @@
+{
+  "name": "@testrig/streams",
+  "version": "0.1.0",
+  "description": "A controlled producer and a disposable reader for tests of web streams: a test decides when a chunk, the end or an error comes, and reads with no read-ahead.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/streams"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/streams#readme",
+  "keywords": [
+    "testing",
+    "web-streams",
+    "readable-stream",
+    "stream",
+    "harness"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

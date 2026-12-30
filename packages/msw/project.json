@@ -1,0 +1,7 @@
+{
+  "name": "msw",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/msw/src",
+  "projectType": "library",
+  "tags": ["layer:island", "std:tool"]
+}

@@ -15,9 +15,9 @@
     "@trivago/prettier-plugin-sort-imports": "6.0.2",
     "@types/node": "26.6.6",
     "@typescript/native": "npm:typescript@7.1.2",
-    "@zukhruf/eslint": "0.8.888",
-    "@zukhruf/git-hooks": "0.8.888",
-    "@zukhruf/nx": "0.8.888",
+    "@zukhruf/eslint": "0.8.891",
+    "@zukhruf/git-hooks": "0.8.891",
+    "@zukhruf/nx": "0.8.891",
     "eslint": "10.16.0",
     "nx": "24.1.1",
     "prettier": "3.10.1",
@@ -31,8 +31,12 @@
     "tools/*"
   ],
   "allowScripts": {
+    "esbuild": true,
     "nx": false,
-    "unrs-resolver": false
+    "unrs-resolver": false,
+    "ssh2": false,
+    "cpu-features": false,
+    "fsevents": false
   },
   "repository": {
     "type": "git",

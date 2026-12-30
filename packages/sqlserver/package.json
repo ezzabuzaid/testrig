@@ -1,0 +1,62 @@
+{
+  "name": "@testrig/sqlserver",
+  "version": "0.1.0",
+  "description": "A throwaway SQL Server database for a test: one server in a container for every test process that asks for the same one, an empty database of its own for each test, and logins that have no permission.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/sqlserver"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/sqlserver#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "integration-tests",
+    "docker",
+    "database",
+    "fixtures",
+    "disposable",
+    "sql-server",
+    "mssql",
+    "full-text-search"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@testrig/containers": "^0.1.0",
+    "@zukhruf/async": "^0.8.888",
+    "@zukhruf/docker": "^0.8.888",
+    "p-memoize": "^9.0.0"
+  },
+  "peerDependencies": {
+    "mssql": "^12.7.0"
+  },
+  "devDependencies": {
+    "@testrig/engine-fixtures": "*",
+    "@testrig/eventually": "^0.1.0",
+    "@testrig/parameterized": "^0.1.0",
+    "@types/mssql": "12.3.2",
+    "mssql": "12.8.9"
+  }
+}

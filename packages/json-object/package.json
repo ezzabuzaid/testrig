@@ -1,0 +1,23 @@
+{
+  "name": "@testrig/json-object",
+  "version": "0.1.0",
+  "description": "Reads the fields of the JSON that a child process of a test prints, each with its type, and names the field that is missing or of another type.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ]
+}

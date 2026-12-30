@@ -1,0 +1,45 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "emitDeclarationOnly": false,
+    "rewriteRelativeImportExtensions": true,
+    "importHelpers": false,
+    "types": ["node"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.lib.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts", "src/testing/**"],
+  "references": [
+    {
+      "path": "../sqlserver/tsconfig.lib.json"
+    },
+    {
+      "path": "../postgres/tsconfig.lib.json"
+    },
+    {
+      "path": "../parameterized/tsconfig.lib.json"
+    },
+    {
+      "path": "../mysql/tsconfig.lib.json"
+    },
+    {
+      "path": "../msw/tsconfig.lib.json"
+    },
+    {
+      "path": "../json-object/tsconfig.lib.json"
+    },
+    {
+      "path": "../eventually/tsconfig.lib.json"
+    },
+    {
+      "path": "../engine-fixtures/tsconfig.lib.json"
+    },
+    {
+      "path": "../containers/tsconfig.lib.json"
+    }
+  ]
+}

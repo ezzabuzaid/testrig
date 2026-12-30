@@ -1,0 +1,7 @@
+{
+  "name": "duckdb",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/duckdb/src",
+  "projectType": "library",
+  "tags": ["layer:island", "std:tool"]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@testrig/promptfoo",
+  "version": "0.1.0",
+  "description": "A temporary folder in which a test runs the promptfoo CLI of its own project, with its config, cache and database apart from those of the machine.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/promptfoo"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/promptfoo#readme",
+  "keywords": [
+    "testing",
+    "promptfoo",
+    "evals",
+    "llm"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@zukhruf/fs": "^0.8.888",
+    "@zukhruf/process": "^0.8.888"
+  },
+  "peerDependencies": {
+    "promptfoo": "^0.126.0"
+  },
+  "devDependencies": {
+    "@testrig/json-object": "*",
+    "@testrig/parameterized": "^0.1.0",
+    "promptfoo": "0.126.0"
+  }
+}

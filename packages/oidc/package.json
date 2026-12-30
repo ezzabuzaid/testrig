@@ -1,0 +1,56 @@
+{
+  "name": "@testrig/oidc",
+  "version": "0.1.0",
+  "description": "A test OAuth 2.1 and OpenID Connect issuer in a container: it signs a user in with the claims that the test gives, with no login page, and a browser or a client such as the MCP SDK uses it as a real one.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/oidc"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/oidc#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "integration-tests",
+    "docker",
+    "oidc",
+    "oauth",
+    "openid-connect",
+    "issuer",
+    "mcp"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@testrig/containers": "^0.1.0",
+    "@zukhruf/docker": "^0.8.888",
+    "fetch-cookie": "^3.2.0",
+    "selfsigned": "^5.5.0"
+  },
+  "devDependencies": {
+    "@testrig/eventually": "^0.1.0",
+    "jose": "6.3.1",
+    "undici": "8.14.1"
+  }
+}

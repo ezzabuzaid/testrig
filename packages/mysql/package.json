@@ -1,0 +1,79 @@
+{
+  "name": "@testrig/mysql",
+  "version": "0.1.0",
+  "description": "A throwaway MySQL or MariaDB database for a test: one server in a container for every test process that asks for the same one, and an empty database of its own for each test.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/mysql"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/mysql#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "integration-tests",
+    "docker",
+    "database",
+    "fixtures",
+    "disposable",
+    "mysql",
+    "mariadb"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./mariadb": {
+      "@testrig/source": "./src/mariadb.ts",
+      "types": "./dist/mariadb.d.ts",
+      "import": "./dist/mariadb.js",
+      "default": "./dist/mariadb.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@testrig/containers": "^0.1.0",
+    "@zukhruf/async": "^0.8.888",
+    "@zukhruf/docker": "^0.8.888",
+    "p-memoize": "^9.0.0"
+  },
+  "peerDependencies": {
+    "mariadb": "^3.5.4",
+    "mysql2": "^3.26.0"
+  },
+  "peerDependenciesMeta": {
+    "mariadb": {
+      "optional": true
+    },
+    "mysql2": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testrig/chaos": "^0.1.0",
+    "@testrig/eventually": "^0.1.0",
+    "@testrig/not-installed": "^0.1.0",
+    "@testrig/parameterized": "^0.1.0",
+    "@zukhruf/net": "0.8.888",
+    "@zukhruf/process": "0.8.888",
+    "mariadb": "3.5.6",
+    "mysql2": "3.27.0"
+  }
+}
