@@ -2,7 +2,7 @@
 
 `test.each` and `suite.each` for `node:test`. Each row of a table becomes one test with its own name and its own result. One failed row does not hide the other rows.
 
-The package imports nothing of zukhruf. It imports only `node:test` and `node:util/types`. Thus the tests of each package can use it, also the tests of the packages that `@zukhruf/testing` depends on ([ADR 0001](./docs/adr/0001-the-package-is-its-own-tool-package-and-imports-nothing-of-zukhruf.md)). Until 2026-12-30 the package was `@zukhruf/parameterized-test`, in the zukhruf repo ([ADR 0005](./docs/adr/0005-the-package-is-testrig-parameterized-in-a-repo-of-its-own.md)). Its history up to the move is there, at [b72dea6a7](https://github.com/JanuaryLabs/zukhruf/tree/b72dea6a760414c68c5e8cb6082abd517ed3b61a/packages/parameterized-test).
+The package imports nothing of zukhruf. It imports only `node:test` and `node:util/types`. Thus the tests of each package can use it, also the tests of a package that another test tool depends on ([ADR 0001](./docs/adr/0001-the-package-is-its-own-tool-package-and-imports-nothing-of-zukhruf.md)). Until 2026-12-30 the package was `@zukhruf/parameterized-test`, in the zukhruf repo ([ADR 0005](./docs/adr/0005-the-package-is-testrig-parameterized-in-a-repo-of-its-own.md)). Its history up to the move is there, at [b72dea6a7](https://github.com/JanuaryLabs/zukhruf/tree/b72dea6a760414c68c5e8cb6082abd517ed3b61a/packages/parameterized-test).
 
 The words in these documents have one meaning each. See the glossary in [CONTEXT.md](./CONTEXT.md).
 

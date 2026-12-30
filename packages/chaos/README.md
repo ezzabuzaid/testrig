@@ -118,7 +118,7 @@ The package has no error class of its own.
 - **HTTP faults** (a status, a body, a header). The faults are in the bytes. An HTTP fault is a handler of `@zukhruf/net/http`.
 - **Random faults.** No toxic has a toxicity or a jitter now: a fault happens each time, so a test is stable.
 - **A proxy in another process, with an HTTP API.** That is Toxiproxy.
-- **Later, on the map:** `bandwidth`, `jitter`, an upstream on a pipe (testing's `EngineProxy`).
+- **Later, on the map:** `bandwidth`, `jitter`, an upstream on a pipe (the `EngineProxy` of the private package `engine-fixtures`).
 
 ## Who uses it
 
