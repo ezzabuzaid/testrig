@@ -44,7 +44,7 @@
     "@zukhruf/async": "^0.8.888"
   },
   "devDependencies": {
-    "@zukhruf/fs": "0.8.886",
-    "@zukhruf/process": "0.8.886"
+    "@zukhruf/fs": "0.8.888",
+    "@zukhruf/process": "0.8.888"
   }
 }
