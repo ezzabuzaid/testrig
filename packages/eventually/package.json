@@ -1,0 +1,50 @@
+{
+  "name": "@testrig/eventually",
+  "version": "0.1.0",
+  "description": "waitFor for node:test: runs a check again until it passes, ends with the signal of the test, and shows the last failure of the check in the test's report.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezzabuzaid/testrig",
+    "directory": "packages/eventually"
+  },
+  "bugs": {
+    "url": "https://github.com/ezzabuzaid/testrig/issues"
+  },
+  "homepage": "https://github.com/ezzabuzaid/testrig/tree/main/packages/eventually#readme",
+  "keywords": [
+    "node:test",
+    "testing",
+    "eventually",
+    "wait-for",
+    "polling",
+    "assertion",
+    "async"
+  ],
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@testrig/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/spec/**",
+    "!**/*.tsbuildinfo",
+    "!**/*.test.*"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@zukhruf/async": "^0.8.888"
+  },
+  "devDependencies": {
+    "@zukhruf/fs": "0.8.886",
+    "@zukhruf/process": "0.8.886"
+  }
+}

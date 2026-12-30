@@ -11,6 +11,9 @@
     },
     {
       "path": "./packages/chaos"
+    },
+    {
+      "path": "./packages/eventually"
     }
   ]
 }

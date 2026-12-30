@@ -1,0 +1,7 @@
+{
+  "name": "eventually",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/eventually/src",
+  "projectType": "library",
+  "tags": ["layer:island", "std:tool"]
+}
