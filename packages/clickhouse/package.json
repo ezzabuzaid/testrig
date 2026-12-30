@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@testrig/containers": "^0.1.0",
-    "@zukhruf/async": "^0.8.888",
-    "@zukhruf/docker": "^0.8.888"
+    "@zukhruf/async": "^0.8.893",
+    "@zukhruf/docker": "^0.8.893"
   }
 }

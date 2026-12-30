@@ -39,9 +39,9 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/fs": "^0.8.888",
-    "@zukhruf/process": "^0.8.888",
-    "@zukhruf/sqlite-open": "^0.8.888"
+    "@zukhruf/fs": "^0.8.893",
+    "@zukhruf/process": "^0.8.893",
+    "@zukhruf/sqlite-open": "^0.8.893"
   },
   "devDependencies": {
     "@testrig/eventually": "^0.1.0"

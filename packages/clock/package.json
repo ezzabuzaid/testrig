@@ -40,11 +40,11 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/async": "^0.8.888"
+    "@zukhruf/async": "^0.8.893"
   },
   "devDependencies": {
     "@testrig/parameterized": "^0.1.0",
-    "@zukhruf/fs": "0.8.888",
-    "@zukhruf/process": "0.8.888"
+    "@zukhruf/fs": "0.8.893",
+    "@zukhruf/process": "0.8.893"
   }
 }

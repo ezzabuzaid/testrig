@@ -41,10 +41,10 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/async": "^0.8.888"
+    "@zukhruf/async": "^0.8.893"
   },
   "devDependencies": {
-    "@zukhruf/fs": "0.8.888",
-    "@zukhruf/process": "0.8.888"
+    "@zukhruf/fs": "0.8.893",
+    "@zukhruf/process": "0.8.893"
   }
 }

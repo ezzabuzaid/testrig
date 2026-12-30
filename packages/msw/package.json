@@ -41,8 +41,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/async": "^0.8.888",
-    "@zukhruf/fs": "^0.8.888"
+    "@zukhruf/async": "^0.8.893",
+    "@zukhruf/fs": "^0.8.893"
   },
   "peerDependencies": {
     "@mswjs/interceptors": "^0.45.12",
@@ -52,8 +52,8 @@
     "@mswjs/interceptors": "0.45.16",
     "@testrig/clock": "^0.1.0",
     "@testrig/parameterized": "^0.1.0",
-    "@zukhruf/net": "0.8.888",
-    "@zukhruf/process": "0.8.888",
+    "@zukhruf/net": "0.8.893",
+    "@zukhruf/process": "0.8.893",
     "msw": "3.0.13",
     "undici": "8.13.1"
   }

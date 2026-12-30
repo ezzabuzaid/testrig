@@ -43,8 +43,8 @@
     "access": "public"
   },
   "dependencies": {
-    "@zukhruf/async": "^0.8.888",
-    "@zukhruf/net": "^0.8.888"
+    "@zukhruf/async": "^0.8.893",
+    "@zukhruf/net": "^0.8.893"
   },
   "devDependencies": {
     "@sinonjs/fake-timers": "15.5.0",
