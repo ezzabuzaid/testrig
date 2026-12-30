@@ -39,6 +39,6 @@
     "access": "public"
   },
   "devDependencies": {
-    "@zukhruf/fs": "0.8.885"
+    "@zukhruf/fs": "0.8.886"
   }
 }
