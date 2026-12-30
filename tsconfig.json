@@ -8,6 +8,9 @@
     },
     {
       "path": "./packages/parameterized"
+    },
+    {
+      "path": "./packages/chaos"
     }
   ]
 }
