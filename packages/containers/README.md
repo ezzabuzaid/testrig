@@ -370,6 +370,26 @@ When a process loses its connection to the engine while it lives, its containers
 
 [`@zukhruf/docker-reaper`](https://www.npmjs.com/package/@zukhruf/docker-reaper) is the owner and the reaper. Its README says what a reaper does when it cannot finish.
 
+## Learn how much CPU time the containers of a test used
+
+A container is a child of the Docker engine, so the kernel does not count its CPU time for the test process. Just before a container of `start()` or `serve()` goes with its disposal, the package publishes its CPU time on the diagnostics channel `testrig:container:usage`:
+
+```ts
+import { subscribe } from 'node:diagnostics_channel';
+
+subscribe('testrig:container:usage', (message) => {
+  console.log(message); // { id: '4f0c…', cpuSeconds: 1.84 }
+});
+```
+
+The test runner of [`@zukhruf/nx`](https://www.npmjs.com/package/@zukhruf/nx) adds these seconds to the CPU time of the test file. With no subscriber, the package does not ask the engine.
+
+Some CPU time is not in it:
+
+- A shared server publishes nothing, because it belongs to no single process.
+- A container on [an engine on another machine](#use-an-engine-on-another-machine) publishes nothing, because it takes no CPU time of this one.
+- A container that ended before its disposal, as each one of `run()` does, gives 0 or nothing: the engine counts only while a container runs.
+
 ## Use an engine on another machine
 
 With an `ssh://` engine, `host` is the address of that machine, and a client connects to the published port directly, not through SSH ([ADR 0049](./docs/adr/0049-on-an-ssh-engine-a-test-reaches-a-published-port-directly-at-the-address-of-the-engine-host-not-through-an-ssh-channel.md)). So the address must be an address of the machine itself, and a firewall between the two must let its ports through. Thus use `server.host`, and never write `localhost`.

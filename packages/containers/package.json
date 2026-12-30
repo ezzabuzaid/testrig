@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@zukhruf/async": "^0.8.893",
-    "@zukhruf/docker": "^0.8.893",
+    "@zukhruf/docker": "^0.8.897",
     "@zukhruf/docker-lease": "^0.8.893",
     "@zukhruf/docker-reaper": "^0.8.893",
     "@zukhruf/ssh": "^0.8.893",

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import { join } from 'node:path';
 import { aborted } from 'node:util';
 
@@ -224,3 +225,80 @@ test(
     assert.equal((await container.exec({ Cmd: ['true'] })).exitCode, 0);
   },
 );
+
+const isUsage = (
+  message: unknown,
+): message is { id: string; cpuSeconds: number } =>
+  typeof message === 'object' &&
+  message !== null &&
+  'id' in message &&
+  typeof message.id === 'string' &&
+  'cpuSeconds' in message &&
+  typeof message.cpuSeconds === 'number';
+
+/** The CPU seconds that the channel gets for each container, until the disposal. The other tests of this process publish there too. */
+class Usage implements Disposable {
+  readonly #seconds = new Map<string, number[]>();
+  readonly #listen = (message: unknown): void => {
+    assert.ok(isUsage(message), JSON.stringify(message));
+    const { id, cpuSeconds } = message;
+    this.#seconds.set(id, [...this.seconds(id), cpuSeconds]);
+  };
+
+  constructor() {
+    subscribe('testrig:container:usage', this.#listen);
+  }
+
+  seconds(id: string): readonly number[] {
+    return this.#seconds.get(id) ?? [];
+  }
+
+  [Symbol.dispose](): void {
+    unsubscribe('testrig:container:usage', this.#listen);
+  }
+}
+
+void test('the disposal of a container that is already gone resolves and publishes no CPU time', async (t) => {
+  // Arrange
+  using usage = new Usage();
+  const testbed = new DockerTestbed({ environment: process.env });
+  const container = await testbed.start({
+    Image: image,
+    Cmd: ['sleep', '300'],
+  });
+  await container.remove({ force: true, signal: t.signal });
+
+  // Act
+  await container[Symbol.asyncDispose]();
+
+  // Assert
+  assert.deepEqual(usage.seconds(container.id), []);
+});
+
+void test('the disposal of a container publishes the CPU seconds that its cgroup counted, once', async (t) => {
+  // Arrange: a container that keeps a CPU busy, so that its count grows.
+  using usage = new Usage();
+  const testbed = new DockerTestbed({ environment: process.env });
+  const container = await testbed.start({
+    Image: image,
+    Cmd: ['timeout', '60', 'sh', '-c', 'while :; do :; done'],
+  });
+  const { stdout } = await container.exec(
+    { Cmd: ['cat', '/sys/fs/cgroup/cpu.stat'] },
+    { signal: t.signal },
+  );
+  const [, usec] = /^usage_usec (\d+)$/m.exec(stdout) ?? [];
+  const counted = Number(usec) / 1e6;
+  assert.ok(counted > 0, stdout);
+
+  // Act
+  await container[Symbol.asyncDispose]();
+
+  // Assert
+  const published = usage.seconds(container.id);
+  assert.equal(published.length, 1);
+  const [used = 0] = published;
+  assert.ok(used >= counted, `${used} >= ${counted}`);
+  // One busy loop that ends after 60 s: a number in another unit is far above.
+  assert.ok(used < counted + 60, String(used));
+});

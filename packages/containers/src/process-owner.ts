@@ -1,9 +1,12 @@
-import type {
-  CancelOptions,
-  Container,
-  ContainerCreateRequest,
-  Docker,
-  OwnedContainer,
+import { channel } from 'node:diagnostics_channel';
+
+import {
+  type CancelOptions,
+  type Container,
+  type ContainerCreateRequest,
+  ContainerNotFoundError,
+  type Docker,
+  type OwnedContainer,
 } from '@zukhruf/docker';
 import {
   DockerOwner,
@@ -16,6 +19,13 @@ import { LEASE_IMAGE, REAPER_IMAGE } from './images.ts';
 import { pullingMissingImages } from './pull-missing-images.ts';
 
 /**
+ * Gets `{ id, cpuSeconds }` just before this process removes a container of its
+ * own: the CPU time that the container used. The kernel does not count it for
+ * the process, because a container is a child of the engine.
+ */
+const usage = channel('testrig:container:usage');
+
+/**
  * What this process creates on one engine through `DockerOwner` of
  * `@zukhruf/docker-reaper`. The process never disposes its owner: the kernel
  * closes the connection of the owner at the exit, and the reaper then removes
@@ -23,10 +33,13 @@ import { pullingMissingImages } from './pull-missing-images.ts';
  */
 export class ProcessOwner {
   readonly #docker: Docker;
+  readonly #isRemote: boolean;
   #owner: DockerOwner;
 
-  constructor(docker: Docker) {
+  /** `isRemote`: the engine is on another machine, so its CPU time is none of this one. */
+  constructor(docker: Docker, { isRemote }: { isRemote: boolean }) {
     this.#docker = docker;
+    this.#isRemote = isRemote;
     this.#owner = this.#create();
   }
 
@@ -51,6 +64,7 @@ export class ProcessOwner {
         () => this.current.container(body, { ...cancel, firstProcess: true }),
         cancel,
       ),
+      { isRemote: this.#isRemote },
     );
     if (name === undefined) return created;
     try {
@@ -141,9 +155,12 @@ export class ProcessContainer implements AsyncDisposable {
   readonly container: OwnedContainer;
   readonly #leased: LeasedContainer;
 
-  constructor(leased: LeasedContainer) {
+  constructor(leased: LeasedContainer, { isRemote }: { isRemote: boolean }) {
     this.#leased = leased;
-    const dispose = () => leased[Symbol.asyncDispose]();
+    const dispose = async () => {
+      await using _removal = leased;
+      if (!isRemote) await this.#publishUsage();
+    };
     this.container = new Proxy(leased.container, {
       get: (container, key) => {
         const member: unknown =
@@ -177,6 +194,21 @@ export class ProcessContainer implements AsyncDisposable {
   /** Removes the container. */
   [Symbol.asyncDispose](): Promise<void> {
     return this.container[Symbol.asyncDispose]();
+  }
+
+  /** Costs no request when nothing listens. A container that is gone has nothing to read. */
+  async #publishUsage(): Promise<void> {
+    const { container, signal } = this.#leased;
+    if (!usage.hasSubscribers || signal.aborted) return;
+    try {
+      const { cpu_stats } = await container.stats();
+      usage.publish({
+        id: container.id,
+        cpuSeconds: cpu_stats.cpu_usage.total_usage / 1e9,
+      });
+    } catch (error) {
+      if (!(error instanceof ContainerNotFoundError)) throw error;
+    }
   }
 
   /** The result of a call: a promise, or the chunks of followLogs(), rejects with failure(). */

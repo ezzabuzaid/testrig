@@ -109,10 +109,11 @@ async function connect(
     throw error;
   });
   try {
+    const host = new DockerHost(client.host, { environment });
     return {
       client,
-      owner: new ProcessOwner(client),
-      host: new DockerHost(client.host, { environment }),
+      owner: new ProcessOwner(client, { isRemote: host.remote }),
+      host,
       address: (reach ?? (await engineHost(client.host, environment))).address,
     };
   } catch (error) {
